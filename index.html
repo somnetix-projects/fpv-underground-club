@@ -125,6 +125,11 @@
   #bf .drs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px} #bf .dr{border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:4px} #bf .dr.on{border-color:var(--accent)} #bf .dr .rowb{margin:8px 0 0} #bf .dr em{font-style:normal;color:var(--accent);padding:8px 0} #bf .dr.new{border-style:dashed}
   #bf .calc{position:sticky;top:0;background:#16191c;border-radius:10px;padding:14px 16px} #bf .calc div{display:flex;justify-content:space-between;gap:10px;padding:5px 0;font-variant-numeric:tabular-nums}
   @media (max-width:900px){ #bf .gd{grid-template-columns:1fr} #bf .ml{grid-template-columns:1fr 1fr} #bf .mb{grid-column:1/-1} #bf .ml>span{display:none} #bf .g2,#bf .g3{grid-template-columns:1fr} }
+  #bf .gd .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start} #bf .col{display:grid;gap:24px} #bf .cd,#bf .gd .calc{background:#171a1d;border-radius:14px;padding:18px 22px 14px;box-sizing:border-box} #bf .gd:has(.cols){gap:24px;grid-template-columns:minmax(0,1fr) 284px} #bf .cd h3,#bf .gd .calc h3{margin:0 0 10px!important;font-size:17px} #bf .cd .pr{padding:9px 0} #bf .cd .pr:last-child{border-bottom:0} #bf .gd .calc div{padding:7px 0} #bf .gd .calc .mut{margin-top:12px;line-height:1.5}
+  #bf .one header,#bf .one footer{padding-left:max(20px,calc(50% - 640px));padding-right:max(20px,calc(50% - 640px))}
+  @media (max-width:900px){ #bf .gd .cols,#bf .gd:has(.cols){grid-template-columns:1fr} }
+  #bf .one nav{padding:0} #bf .one .rowb.top{margin:0 auto 20px;gap:10px} #bf .one .rowb.top button{padding:10px 16px} #bf .one button.beta{background:#ffbb00;border-color:#ffbb00;color:#1a1400;font-weight:700} #bf .one button.beta:hover{background:#ffcb3d} #bf .one footer .rowb{margin:0;flex-shrink:0}
+  @media (max-width:640px){ #bf .one header{flex-wrap:wrap} #bf .one header b{width:100%} #bf .one .who{display:none} }
 </style>
 </head>
 <body>
@@ -2246,9 +2251,8 @@ const GAR={
     ['5 дюймов',[['5.1×3×3 (мягкий)',5.1,3,3,4.3],['Gemfan 51433 · 5.1×4.33×3',5.1,4.33,3,4.3],['Gemfan 51466 · 5.1×4.66×3',5.1,4.66,3,4.5],['Gemfan 51499 · 5.1×4.99×3',5.1,4.99,3,4.7],['HQ 5×4.3×3',5,4.3,3,4.1],['HQ 5×4.5×3',5,4.5,3,4.2],['HQ 5.1×4.6×3',5.1,4.6,3,4.4],['5×4×2',5,4,2,3],['5136 · 5.1×3.6×3',5.1,3.6,3,3.9]]],
     ['6–10 дюймов',[['6×3×3',6,3,3,5.6],['6×4×3',6,4,3,6],['7×3.5×3',7,3.5,3,7.5],['7×4×3',7,4,3,7.9],['7×4×2',7,4,2,6],['8×4×3',8,4,3,11],['10×4.5×3',10,4.5,3,18],['10×5×3',10,5,3,19]]]],
   CHEM:{lipo:['LiPo',4.2],lihv:['LiHV (4.35 В)',4.35],lion:['Li-ion',4.2]},
-  QUAL:[['Свежая, сильная (100C+)',1],['Обычная',1.5],['Старая или слабая',2.5]],
   VIDEO:[['analog','Аналог'],['digital','Цифра (DJI, Walksnail)'],['hdzero','HDZero']],
-  DEF(){ return {id:'',name:'Мой дрон',size:225,shape:0,duct:0,dry:420,motor:{n:'2207 · 1950 KV (обычный)',d:22,h:7,kv:1950,m:35,r:0,tm:0},prop:{n:'Gemfan 51433 · 5.1×4.33×3',D:5.1,P:4.33,B:3,m:4.3},bat:{chem:'lipo',S:6,mah:1100,m:190,q:1},load:0,video:'analog'}; },
+  DEF(){ return {id:'',name:'Мой дрон',size:225,shape:0,duct:0,dry:420,motor:{n:'2207 · 1950 KV (обычный)',d:22,h:7,kv:1950,m:35,r:0,tm:0},prop:{n:'Gemfan 51433 · 5.1×4.33×3',D:5.1,P:4.33,B:3,m:4.3},bat:{chem:'lipo',S:6,mah:1100,m:190},load:0,video:'analog'}; },
   list(){ return LS.get('fpv2_garage',[]); },
   get(id){ return this.list().find(d=>'my-'+d.id===id)||null; },
   save(d){ const a=this.list(), i=a.findIndex(x=>x.id===d.id); if(i<0) a.push(d); else a[i]=d; LS.set('fpv2_garage',a); return 'my-'+d.id; },
@@ -2277,7 +2281,7 @@ const GAR={
     const Ix=4*me*mz*mz+arms*mz*mz/3+body*(bl*bl+bh*bh)/12+mb*((4*bs*bs+bs*bs)/12+h*h)+load*Math.pow(0.05*k,2);
     const Iz=4*me*mx*mx+arms*mx*mx/3+body*(bw*bw+bh*bh)/12+mb*(2*bs*bs/12+h*h)+load*Math.pow(0.03*k,2);
     const Iy=4*me*(mx*mx+mz*mz)+arms*(mx*mx+mz*mz)/3+body*(bl*bl+bw*bw)/12+mb*(5*bs*bs)/12+load*Math.pow(0.04*k,2);
-    const Rb= B.chem==='lion'? B.S*75/B.mah : B.S*3.4*(1+1.65*Math.min(1,Math.max(0,(900-B.mah)/400)))*B.q/B.mah+(B.S===1?0.017:B.S<4?0.006:0.003);
+    const Rb= B.chem==='lion'? B.S*75/B.mah : B.S*3.4*(1+1.65*Math.min(1,Math.max(0,(900-B.mah)/400)))/B.mah+(B.S===1?0.017:B.S<4?0.006:0.003);
     return {mm,mp,mb,dry,fr,frame,total,rm,R,I0,Kt,D,Ct,tq,max,T,J,mx,mz,k,Ix,Iy,Iz,Rb,tf,bench,load,cell:this.CHEM[B.chem][1],pitch:P.P*0.0254};
   },
   /* установившийся режим мотора при данной доле газа */
@@ -2311,16 +2315,16 @@ const GAR={
   /* готовые наборы */
   KITS:[
     ['5" фристайл, 6S',{size:225,dry:430}],
-    ['5" гонка, 6S',{size:210,dry:330,motor:['5 дюймов, 6S',5],prop:['5 дюймов',2],bat:{S:6,mah:1100,q:1}}],
-    ['5" фристайл, 4S',{size:225,dry:420,motor:['5 дюймов, 4S',0],prop:['5 дюймов',1],bat:{S:4,mah:1500,q:1}}],
-    ['5" с экшн-камерой',{size:225,dry:440,load:150,bat:{S:6,mah:1300,q:1}}],
-    ['7" дальнолёт',{size:320,dry:520,motor:['6–10 дюймов',0],prop:['6–10 дюймов',2],bat:{S:6,mah:4200,q:1,chem:'lion'}}],
-    ['10" грузовой',{size:430,dry:1150,motor:['6–10 дюймов',6],prop:['6–10 дюймов',6],bat:{S:6,mah:8000,q:1.5}}],
-    ['3.5" фристайл, 4S (P1604)',{size:155,dry:155,motor:['2–4 дюйма',13],prop:['3–4 дюйма',6],bat:{S:4,mah:650,q:1}}],
-    ['3" зубочистка, 4S',{size:140,dry:95,motor:['2–4 дюйма',2],prop:['3–4 дюйма',1],bat:{S:4,mah:650,q:1.5}}],
-    ['2.5" синевуп, 4S',{size:120,duct:1,dry:240,motor:['2–4 дюйма',3],prop:['Вупы',7],bat:{S:4,mah:850,q:1.5},video:'digital'}],
-    ['Вуп 75 мм, 1S',{size:75,duct:1,dry:25,motor:['Для вупов',7],prop:['Вупы',3],bat:{S:1,mah:550,q:1,chem:'lihv'}}],
-    ['Вуп 65 мм, 1S',{size:65,duct:1,dry:19,motor:['Для вупов',1],prop:['Вупы',0],bat:{S:1,mah:300,q:1,chem:'lihv'}}]],
+    ['5" гонка, 6S',{size:210,dry:330,motor:['5 дюймов, 6S',5],prop:['5 дюймов',2],bat:{S:6,mah:1100}}],
+    ['5" фристайл, 4S',{size:225,dry:420,motor:['5 дюймов, 4S',0],prop:['5 дюймов',1],bat:{S:4,mah:1500}}],
+    ['5" с экшн-камерой',{size:225,dry:440,load:150,bat:{S:6,mah:1300}}],
+    ['7" дальнолёт',{size:320,dry:520,motor:['6–10 дюймов',0],prop:['6–10 дюймов',2],bat:{S:6,mah:4200,chem:'lion'}}],
+    ['10" грузовой',{size:430,dry:1150,motor:['6–10 дюймов',6],prop:['6–10 дюймов',6],bat:{S:6,mah:8000}}],
+    ['3.5" фристайл, 4S (P1604)',{size:155,dry:155,motor:['2–4 дюйма',13],prop:['3–4 дюйма',6],bat:{S:4,mah:650}}],
+    ['3" зубочистка, 4S',{size:140,dry:95,motor:['2–4 дюйма',2],prop:['3–4 дюйма',1],bat:{S:4,mah:650}}],
+    ['2.5" синевуп, 4S',{size:120,duct:1,dry:240,motor:['2–4 дюйма',3],prop:['Вупы',7],bat:{S:4,mah:850},video:'digital'}],
+    ['Вуп 75 мм, 1S',{size:75,duct:1,dry:25,motor:['Для вупов',7],prop:['Вупы',3],bat:{S:1,mah:550,chem:'lihv'}}],
+    ['Вуп 65 мм, 1S',{size:65,duct:1,dry:19,motor:['Для вупов',1],prop:['Вупы',0],bat:{S:1,mah:300,chem:'lihv'}}]],
   kit(i){ const [n,k]=this.KITS[i], s=this.DEF(); s.name=n; for(const x of ['size','dry','duct','load','video']) if(k[x]!=null) s[x]=k[x]; if(k.motor) this.setMotor(s,this.MOTORS.find(g=>g[0]===k.motor[0])[1][k.motor[1]]); if(k.prop) this.setProp(s,this.PROPS.find(g=>g[0]===k.prop[0])[1][k.prop[1]]); if(k.bat){ s.bat=Object.assign({chem:'lipo'},k.bat); s.bat.m=0; } s.bat.m=this.batW(s.bat); return s; },
   setMotor(s,m){ s.motor=Object.assign({n:m[0],d:m[1],h:m[2],kv:m[3],m:m[4],r:m[5],tm:0},m[6]||{}); if(!s.motor.m) s.motor.m=this.motW(s.motor); },
   setProp(s,p){ s.prop={n:p[0],D:p[1],P:p[2],B:p[3],m:p[4]}; },
@@ -2597,7 +2601,7 @@ const WIZ={
 const FKEY={Tab:9,Enter:13,Escape:27,Space:32,ArrowLeft:256,ArrowRight:257,ArrowUp:258,ArrowDown:259,PageUp:260,PageDown:261,Home:262,End:263,Insert:264,Delete:265,Backspace:266,ShiftLeft:267,ShiftRight:268,ControlLeft:269,ControlRight:270,AltLeft:271,AltRight:272,F8:280};
 const fkey=c=>FKEY[c]||((/^(Key|Digit)(.)$/.exec(c)||[])[2]||'').charCodeAt(0)||0;
 function simKey(e,down){
-  if(!SIM.on) return false; const tg=e.target&&e.target.tagName; if(CONF.open) return true; if(BFP.open){ if(e.code==='Escape'&&down) BFP.close(); return true; } if(tg==='TEXTAREA'||tg==='INPUT'||tg==='SELECT'){ if(e.code==='Escape'&&down) MN.esc(); return true; }
+  if(!SIM.on) return false; const tg=e.target&&e.target.tagName; if(CONF.open) return true; if(BFP.open){ if(e.code==='Escape'&&down){ if(!BFP.one) BFP.close(); else if(BFP.tab==='import') BFP.edit(); else BFP.leave(); } return true; } if(tg==='TEXTAREA'||tg==='INPUT'||tg==='SELECT'){ if(e.code==='Escape'&&down) MN.esc(); return true; }
   const M=SIM.M, open=M._fpv_overlay_is_open(); if(SIM.wiz){ if(down&&e.code==='Escape') WIZ.close(); return true; }
   if(e.code==='F9'&&!e.shiftKey&&!open){ if(down&&!e.repeat){ e.preventDefault(); DG.toggle(); } return true; }
   if(e.code==='F8'&&!e.shiftKey&&!open){ if(down){ e.preventDefault(); SIM.menuOpen(false); CONF.show(); } return true; }
@@ -2863,7 +2867,7 @@ const DRF={
   later(k,d){ const p=LS.get('fpv2_pend',{}); p[k]={diff:d.diff||'',direct:!!d.direct}; LS.set('fpv2_pend',p); },
   pending(){ const p=LS.get('fpv2_pend',{}), d=p[SET.quad]; if(!d) return; delete p[SET.quad]; LS.set('fpv2_pend',p); try{ if(d.diff) BFP.apply(d.diff); }catch(e){ console.error(e); } AUX.set(SET.quad,d.direct); if(!d.direct) SIM.freeAux(true); BFP.rep=null; },   // diff возвращает заводские тумблеры ядра, среди них OSD DISABLE на AUX6
   clean(s){ const D=GAR.DEF(), n=(v,a,b,d)=>Number.isFinite(+v)?clamp(+v,a,b):d, t=(v,d)=>String(v||d).slice(0,60); return {id:String(s.id||GAR.id()).replace(/[^a-z0-9]/gi,'').slice(0,12)||GAR.id(),name:t(s.name,'Дрон').slice(0,24),size:n(s.size,50,700,225),shape:n(s.shape,-1,1,0),duct:s.duct?1:0,dry:n(s.dry,8,8000,D.dry),load:n(s.load,0,3000,0),video:GAR.VIDEO.some(v=>v[0]===s.video)?s.video:'analog',
-    motor:{...(Array.isArray(s.motor.tp)&&s.motor.tp.length===3&&s.motor.tp.every(v=>v>0&&v<14)?{tp:s.motor.tp.map(Number),tv:n(s.motor.tv,3,40,0)}:{}),tm:n(s.motor.tm,0,9000,0),n:t(s.motor.n,'мотор'),d:n(s.motor.d,5,50,22),h:n(s.motor.h,1,30,7),kv:n(s.motor.kv,100,40000,1950),m:n(s.motor.m,0.5,500,35),r:n(s.motor.r,0,2000,0)},prop:{n:t(s.prop.n,'проп'),D:n(s.prop.D,1,13,5.1),P:n(s.prop.P,0.5,8,4.33),B:n(s.prop.B,2,6,3),m:n(s.prop.m,0.05,60,4.3)},bat:{chem:GAR.CHEM[s.bat.chem]?s.bat.chem:'lipo',S:n(s.bat.S,1,8,6),mah:n(s.bat.mah,100,20000,1100),m:n(s.bat.m,3,3000,190),q:n(s.bat.q,0.5,5,1)}}; },
+    motor:{...(Array.isArray(s.motor.tp)&&s.motor.tp.length===3&&s.motor.tp.every(v=>v>0&&v<14)?{tp:s.motor.tp.map(Number),tv:n(s.motor.tv,3,40,0)}:{}),tm:n(s.motor.tm,0,9000,0),n:t(s.motor.n,'мотор'),d:n(s.motor.d,5,50,22),h:n(s.motor.h,1,30,7),kv:n(s.motor.kv,100,40000,1950),m:n(s.motor.m,0.5,500,35),r:n(s.motor.r,0,2000,0)},prop:{n:t(s.prop.n,'проп'),D:n(s.prop.D,1,13,5.1),P:n(s.prop.P,0.5,8,4.33),B:n(s.prop.B,2,6,3),m:n(s.prop.m,0.05,60,4.3)},bat:{chem:GAR.CHEM[s.bat.chem]?s.bat.chem:'lipo',S:n(s.bat.S,1,8,6),mah:n(s.bat.mah,100,20000,1100),m:n(s.bat.m,3,3000,190)}}; },
   add(j){ if(!j||j.type!=='institut-drones'||!Array.isArray(j.drones)) throw new Error('Это не файл дронов из симулятора.'); let n=0; for(const d of j.drones.slice(0,60)){ const s=this.clean(d.spec); GAR.save(s); this.later('my-'+s.id,d); n++; } return n; },
   save(){ const was=SET.quad, out=[]; for(const s of GAR.list()){ const k='my-'+s.id; if(SET.quad!==k||AUX.lq!==k){ SET.quad=k; SIM.restart(); } out.push({spec:s,direct:AUX.direct(k),diff:SIM.cli('diff all').replace(/\r/g,'')}); } if(SET.quad!==was){ SET.quad=was; SIM.restart(); } saveSet(); SIM.applied=JSON.stringify(SET); return {type:'institut-drones',v:1,drones:out}; },
   /* дроны, вшитые в саму игру: появляются один раз, потом их можно менять и удалять */
@@ -2903,7 +2907,7 @@ const BFP={
     const card=(k,t,sub,s)=>el('div',{cls:'dr'+(SET.quad===k?' on':'')},el('b',{},t),el('small',{},sub),el('div',{cls:'rowb'},SET.quad===k?el('em',{},'летаю на нём'):this.btn('Выбрать',()=>pick(k)),s?this.btn('Изменить',()=>{ this.spec=JSON.parse(JSON.stringify(s)); this.render(); }):'',s?this.btn('Копия',()=>{ const q=JSON.parse(JSON.stringify(s)); q.id=GAR.id(); q.name=(q.name+' 2').slice(0,24); const old='my-'+s.id, key=GAR.save(q); SIM.copyTune(old,key); if(AUX.direct(old)) AUX.set(key,1); this.render(); }):'',s?this.btn('Удалить',e=>{ if(e.target.dataset.s){ GAR.drop(s.id); AUX.set('my-'+s.id,null); SIM.dropTune('my-'+s.id); if(SET.quad==='my-'+s.id){ SET.quad=QUADS[0][0]; saveSet(); SIM.restart(); } this.render(); } else { e.target.dataset.s=1; e.target.textContent='Точно удалить?'; } }):''));
     const kit=el('select'); GAR.KITS.forEach((k,i)=>kit.append(el('option',{value:i,textContent:k[0]})));
     c.append(el('h3',{},'Собранные тобой'),el('div',{cls:'drs'},...L.map(s=>{ const q=GAR.calc(s); return card('my-'+s.id,s.name,`${Math.round(q.total)} г · ${s.motor.n} · ${s.bat.S}S ${s.bat.mah} мАч · тяга ${q.tw.toFixed(1)}:1`,s); }),el('div',{cls:'dr new'},el('b',{},'Собрать новый'),el('small',{},'возьми похожий набор и поправь под свой'),kit,this.btn('Собрать',()=>{ const s=GAR.kit(+kit.value); s.id=GAR.id(); this.spec=s; this.isNew=true; this.render(); },'pri'))),el('div',{cls:'rowb'},L.length?this.btn('Сохранить моих дронов в файл',()=>{ this.msg('Собираю настройки…'); setTimeout(()=>{ try{ const j=DRF.save(), a=el('a',{href:URL.createObjectURL(new Blob([JSON.stringify(j,null,1)],{type:'application/json'})),download:'drones.json'}); document.body.append(a); a.click(); a.remove(); this.render(); this.msg(`Готово: drones.json, дронов в нём: ${j.drones.length}.`,true); }catch(e){ console.error(e); this.msg('Не получилось: '+e.message); } },30); }):'',this.btn('Загрузить дронов из файла',()=>{ const f=el('input',{type:'file',accept:'.json,application/json',on:{change(){ const x=f.files[0]; if(!x) return; const R=new FileReader(); R.onload=()=>{ try{ const n=DRF.add(JSON.parse(R.result)); SIM.restart(); BFP.render(); BFP.msg('Добавлено дронов: '+n+'.',true); }catch(e){ BFP.msg(/JSON/.test(e.name+e.message)?'Файл повреждён или это не файл дронов.':e.message); } }; R.readAsText(x); }}}); f.click(); })),el('h3',{},'Готовые'),el('div',{cls:'drs'},...QUADS.map(([k,t])=>card(k,t,'настройки Betaflight у каждого свои')))); },
-  editDrone(c){ const s=this.spec; s.motor.tm=s.motor.tm||0; const out=el('section',{cls:'calc'}); const upd=()=>{ const q=GAR.calc(s); out.innerHTML=''; const kv=(a,b)=>el('div',{},el('span',{},a),el('b',{},b)); out.append(el('h3',{},'Что получится'),kv('Взлётный вес',Math.round(q.total)+' г'),kv('Тяга к весу',q.tw.toFixed(1)+' : 1'),kv('Тяга мотора на стенде',Math.round(q.bench)+' г'),kv('Тяга мотора в полёте',Math.round(q.thrust)+' г'),kv('Ток на полном газу',Math.round(q.amps)+' А'),kv('Батарея на полном газу',q.vfull.toFixed(1)+' В'),kv('Обороты на полном газу',Math.round(q.rpm/100)*100+''),kv('Газ на висении',Math.round(q.hover*100)+' %'),kv('Висит примерно',(q.time>=10?Math.round(q.time):q.time.toFixed(1))+' мин'),...q.warn.map(w=>el('p',{cls:'warn'},w)),el('p',{cls:'mut'},'Это расчёт по размерам деталей. В полёте батарея проседает, поэтому тяга меньше, чем на стенде. Паспортную тягу мотора можно вписать в поле «Тяга мотора на стенде».')); };
+  editDrone(c){ const s=this.spec; s.motor.tm=s.motor.tm||0; const out=el('section',{cls:'calc'}); const upd=()=>{ const q=GAR.calc(s); out.innerHTML=''; const kv=(a,b)=>el('div',{},el('span',{},a),el('b',{},b)); out.append(el('h3',{},'Характеристики'),kv('Взлётный вес',Math.round(q.total)+' г'),kv('Тяга к весу',q.tw.toFixed(1)+' : 1'),kv('Тяга мотора на стенде',Math.round(q.bench)+' г'),kv('Тяга мотора в полёте',Math.round(q.thrust)+' г'),kv('Ток на полном газу',Math.round(q.amps)+' А'),kv('Батарея на полном газу',q.vfull.toFixed(1)+' В'),kv('Обороты на полном газу',Math.round(q.rpm/100)*100+''),kv('Газ на висении',Math.round(q.hover*100)+' %'),kv('Висит примерно',(q.time>=10?Math.round(q.time):q.time.toFixed(1))+' мин'),...q.warn.map(w=>el('p',{cls:'warn'},w)),el('p',{cls:'mut'},'Это расчёт по размерам деталей. В полёте батарея проседает, поэтому тяга меньше, чем на стенде. Паспортную тягу мотора можно вписать в поле «Тяга мотора на стенде».')); };
     const num=(o,k,lo,hi,st,label,hint)=>{ const i=el('input',{type:'number',min:lo,max:hi,step:st,value:o[k],on:{input(){ const v=+i.value; const ok=i.value!==''&&v>=lo&&v<=hi; i.classList.toggle('bad',!ok); if(ok){ o[k]=v; upd(); if(i.onset) i.onset(); } }}}); const r=el('label',{cls:'pr'},el('span',{},label,el('small',{},hint||'')),i); r.i=i; return r; };
     const sel=(opts,cur,f,label)=>{ const e=el('select',{on:{change(){ f(e.value); }}}); for(const o of opts) e.append(el('option',{value:o[0],textContent:o[1],selected:String(o[0])===String(cur)})); return el('label',{cls:'pr'},el('span',{},label),e); };
     const cat=(groups,cur,f,label)=>{ const e=el('select',{on:{change(){ if(e.value!=='x'){ const [a,b]=e.value.split(':'); f(groups[a][1][b]); BFP.render(); } }}}); e.append(el('option',{value:'x',textContent:'Свой (числа ниже)'})); groups.forEach((g,a)=>{ const og=el('optgroup',{label:g[0]}); g[1].forEach((m,b)=>og.append(el('option',{value:a+':'+b,textContent:m[0],selected:m[0]===cur}))); e.append(og); }); return el('label',{cls:'pr wide'},el('span',{},label),e); };
@@ -2911,7 +2915,7 @@ const BFP={
     c.append(el('div',{cls:'gd'},el('div',{cls:'g3'},
       el('section',{},el('h3',{},'Дрон'),el('label',{cls:'pr'},el('span',{},'Имя'),nm),sel(GAR.FRAMES.map((f,i)=>[i,f[0]]).concat(GAR.FRAMES.some(f=>f[1]===s.size)?[]:[['x',s.size+' мм']]),GAR.FRAMES.findIndex(f=>f[1]===s.size&&f[2]===s.duct)>=0?GAR.FRAMES.findIndex(f=>f[1]===s.size&&f[2]===s.duct):Math.max(0,GAR.FRAMES.findIndex(f=>f[1]===s.size)),v=>{ if(v==='x') return; s.size=GAR.FRAMES[v][1]; s.duct=GAR.FRAMES[v][2]; this.render(); },'Рама'),num(s,'size',50,700,1,'Между моторами по диагонали, мм'),sel([[0,'квадратный X'],[1,'широкая (squashed X)'],[-1,'вытянутая вперёд']],s.shape,v=>{ s.shape=+v; upd(); },'Форма'),sel([[0,'открытые пропы'],[1,'с кольцами (вуп, синевуп)']],s.duct,v=>{ s.duct=+v; upd(); },'Защита'),num(s,'dry',8,8000,1,'Вес без батареи, г','с моторами и пропами: поставь на весы'),num(s,'load',0,3000,1,'Груз сверху, г','экшн-камера; 0 — нет'),sel(GAR.VIDEO,s.video,v=>{ s.video=v; upd(); },'Видео')),
       el('section',{},el('h3',{},'Моторы'),cat(GAR.MOTORS,s.motor.n,m=>GAR.setMotor(s,m),'Модель'),...mk,num(s.motor,'m',0.5,500,0.1,'Вес одного мотора, г'),num(s.motor,'r',0,2000,1,'Сопротивление, мОм','из паспорта; 0 — посчитать самому'),tmF,el('h3',{},'Пропеллеры'),cat(GAR.PROPS,s.prop.n,p=>GAR.setProp(s,p),'Модель'),...pk,num(s.prop,'m',0.05,60,0.01,'Вес одного, г')),
-      el('section',{},el('h3',{},'Батарея'),sel(Object.entries(GAR.CHEM).map(([k,v])=>[k,v[0]]),s.bat.chem,v=>{ s.bat.chem=v; autoB(); },'Тип'),bS,bC,bw,sel(GAR.QUAL.map(q=>[q[1],q[0]]),s.bat.q,v=>{ s.bat.q=+v; upd(); },'Состояние'))),out),
+      el('section',{},el('h3',{},'Батарея'),sel(Object.entries(GAR.CHEM).map(([k,v])=>[k,v[0]]),s.bat.chem,v=>{ s.bat.chem=v; autoB(); },'Тип'),bS,bC,bw)),out),
       el('div',{cls:'rowb'},this.btn(this.isNew?'Собрать и выбрать':'Сохранить дрон',()=>{ if(document.querySelector('#bf .bad')){ this.msg('Поправь поля, выделенные красным.'); return; } s.name=s.name.trim()||'Мой дрон'; const k=GAR.save(s); SET.quad=k; saveSet(); this.spec=null; this.isNew=false; SIM.restart(); this.render(); this.msg('Готово: '+s.name+'. Можно лететь.',true); },'pri'),this.btn('Отмена',()=>{ this.spec=null; this.isNew=false; this.render(); }))); upd(); }
 };
 
@@ -2925,8 +2929,8 @@ const MN={ page:null, tab:'rc', back:false,
   show(p){ const o=document.getElementById('overlay'); o.dataset.p=p; this.ses('fpv2_p',p); const a=document.activeElement; if(a&&a!==document.body&&a.blur) a.blur(); },
   toStart(){ if(SIM.on) SIM.exit(); this.close(); this.back=false; renderStart(); document.getElementById('overlay').classList.remove('hide'); this.show('go'); },
   /* окна, которым нужна запущенная прошивка; после них возвращаемся туда, откуда пришли */
-  core(f){ if(SIM.on){ SIM.apply(); f(); return; } if(this.fly().disabled) return; this.close(); SIM.enter().then(()=>{ if(!SIM.on) return; if(SIM.wiz) return; this.back=true; f(); }); },
-  done(){ if(this.back) this.toStart(); else SIM.menuOpen(true); },
+  core(f,ret){ this.ret=ret||null; if(SIM.on){ SIM.apply(); f(); return; } if(this.fly().disabled) return; this.close(); SIM.enter().then(()=>{ if(!SIM.on) return; if(SIM.wiz) return; this.back=true; f(); }); },
+  done(){ const r=this.ret; this.ret=null; if(this.back) this.toStart(); else SIM.menuOpen(true); if(r) this.open(r); },
   open(p){ this.page=p; document.getElementById('simMenu').classList.remove('hide'); this.render(); document.querySelector('#simMenu .card').focus({preventScroll:true}); },
   close(){ this.page=null; const m=document.getElementById('simMenu'), a=document.activeElement; if(a&&m.contains(a)) a.blur(); m.classList.add('hide'); },
   esc(){ if(!this.page) return false; if(SIM.on&&this.page!=='pause') this.open('pause'); else if(SIM.on) SIM.menuOpen(false); else { this.close(); renderStart(); } return true; },
@@ -2947,7 +2951,8 @@ const MN={ page:null, tab:'rc', back:false,
   p_drone(c){ const B=this.btn, b=el('div',{cls:'bd'}), pick=k=>()=>{ SET.quad=k; saveSet(); this.render(); if(!SIM.on) renderStart(); }, my=GAR.list();
     if(my.length) b.append(el('h3',{},'Мои'),el('div',{cls:'lst'},...my.map(s=>{ const q=GAR.calc(s); return this.item(s.name,`${Math.round(q.total)} г, ${s.bat.S}S ${s.bat.mah} мАч`,SET.quad==='my-'+s.id,pick('my-'+s.id)); })),el('h3',{},'Готовые'));
     b.append(el('div',{cls:'lst'},...QUADS.map(([k,t])=>{ const i=t.indexOf(','); return this.item(i<0?t:t.slice(0,i),i<0?'':t.slice(i+1).trim(),SET.quad===k,pick(k)); })));
-    c.append(b,el('div',{cls:'ft'},B('Моторы, вес, батарея',()=>this.core(()=>BFP.show('drone'))),B('Betaflight',()=>this.core(()=>CONF.show())),B('Перенести настройки своего дрона',()=>this.core(()=>BFP.show('import'))))); },
+    c.append(b,el('div',{cls:'ft'},B('Настройки дрона «'+this.qn()+'»',()=>this.core(()=>BFP.edit(),'drone'),'pri'),B('Создать / Загрузить',()=>this.core(()=>{ BFP.isNew=false; BFP.show('drone'); },'drone')))); },
+  qn(){ const n=SIM.quadName(SET.quad), i=GAR.get(SET.quad)?-1:n.indexOf(','); return i<0?n:n.slice(0,i); },
   p_set(c){ const B=this.btn, T=[['rc','Пульт'],['pic','Картинка и звук'],['fly','Полёт'],['keys','Клавиши']], b=el('div',{cls:'bd'});
     const sel=(l,o,k,num)=>{ const s=el('select',{on:{change(){ SET[k]=num?+s.value:s.value; saveSet(); }}}); for(const [v,t] of o) s.append(el('option',{value:v,textContent:t,selected:String(SET[k])===String(v)})); return el('label',{cls:'f'},el('span',{},l),s); };
     const rng=(l,k,lo,hi,st,fm)=>{ const o=el('i',{},fm(SET[k])), r=el('input',{type:'range',min:lo,max:hi,step:st,value:SET[k],on:{input(){ SET[k]=+r.value; o.textContent=fm(SET[k]); saveSet(); if(k==='vol'&&SIM.M) SIM.M._fpv_audio_set_volume(SET.vol); }}}); return el('label',{cls:'f'},el('span',{},l,o),r); };
@@ -3001,6 +3006,27 @@ const DG={ on:false, box:null,
     this.box.textContent=L.join('\n'); const l=this.last; this.reset(); this.last=l; }
 };
 { const f=SIM.frame; SIM.frame=function(dt){ if(DG.on&&!CONF.open&&!BFP.open) DG.frame(()=>f.call(this,dt)); else { DG.last=0; f.call(this,dt); } }; }
+
+/* ---------- окно одного дрона: детали и вход в Betaflight ---------- */
+Object.assign(BFP,{ one:false, orig:'',
+  edit(){ this.show('drone'); this.one=true; this.isNew=false; const g=GAR.get(SET.quad); this.spec=g?JSON.parse(JSON.stringify(g)):null; this.orig=JSON.stringify(this.spec); this.render(); },
+  dirty(){ return this.one&&!!this.spec&&JSON.stringify(this.spec)!==this.orig; },
+  keep(){ if(!this.dirty()) return true; if(document.querySelector('#bf .bad')){ this.msg('Поправь поля, выделенные красным.'); return false; } const s=this.spec; s.name=s.name.trim()||'Мой дрон'; GAR.save(s); this.orig=JSON.stringify(s); SIM.restart(); return true; },
+  leave(){ if(this.dirty()&&!this.warned){ this.warned=true; this.msg('Изменения не сохранены. Нажми «Сохранить» или ещё раз «Закрыть», чтобы выйти без них.'); return; } this.warned=false; this.close(); },
+  toBeta(){ if(!this.keep()) return; this.open=false; document.getElementById('bf').classList.add('hide'); CONF.ret=()=>this.edit(); CONF.show(); },
+  renderOne(){ const b=document.getElementById('bf'), c=el('div',{cls:'bc'}), imp=this.tab==='import', g=GAR.get(SET.quad); b.innerHTML='';
+    const dif=()=>{ if(!this.keep()) return; this.rep=null; this.tab='import'; this.render(); };
+    b.append(el('div',{cls:'bw one'},el('header',{},el('b',{},imp?'Перенос с настоящего дрона':MN.qn()),el('span',{cls:'who'},imp?'в «'+MN.qn()+'»':''),imp?this.btn('Назад',()=>this.edit()):this.btn('Закрыть',()=>this.leave())),el('nav',{}),c,el('footer',{},el('span',{id:'bfMsg'}))));
+    if(imp){ this.t_import(c); const t=[...c.querySelectorAll('select')].find(s=>s.options[1]&&s.options[1].value==='cur'); if(t) t.value='cur'; return; }
+    c.append(el('div',{cls:'rowb top'},this.btn('Настройки Betaflight',()=>this.toBeta(),'beta'),this.btn('Перенести diff / dump',dif)));
+    if(!g){ c.append(el('section',{},el('h3',{},'Моторы, пропы, батарея'),el('p',{},'Это готовый дрон, его детали не меняются. Чтобы поставить свои моторы, пропы и батарею, собери свой дрон.'),el('div',{cls:'rowb'},this.btn('Собрать свой дрон',()=>{ this.one=false; this.render(); })))); return; }
+    this.editDrone(c); c.lastElementChild.remove(); b.querySelector('footer').append(el('div',{cls:'rowb'},this.btn('Сохранить',()=>{ const d=this.dirty(); if(!this.keep()) return; this.edit(); this.msg(d?'Сохранено. Можно лететь.':'Изменений нет.',true); },'pri'),this.btn('Отмена',()=>this.close()))); }
+});
+{ const show=BFP.show, render=BFP.render; BFP.show=function(t){ this.one=false; this.warned=false; show.call(this,t); }; BFP.render=function(){ if(this.one) this.renderOne(); else render.call(this); };
+  const close=CONF.close; CONF.close=function(q){ const r=this.open&&!q?this.ret:null; this.ret=null; close.call(this,q||!!r); if(r) r(); }; }
+/* каждая группа параметров — своя карточка: дрон и батарея слева, моторы и пропеллеры справа */
+{ const ed=BFP.editDrone; BFP.editDrone=function(c){ ed.call(this,c); const g=c.querySelector('.g3'); if(!g) return; const cd=[]; for(const s of [...g.children]) for(const n of [...s.childNodes]){ if(n.nodeName==='H3') cd.push(el('section',{cls:'cd'})); cd[cd.length-1].append(n); }
+    const col=(...t)=>el('div',{cls:'col'},...t.map(x=>cd.find(k=>k.firstChild.textContent===x)).filter(Boolean)); g.className='cols'; g.replaceChildren(col('Дрон','Батарея'),col('Моторы','Пропеллеры')); }; }
 
 /* ============================================================
    Запуск
