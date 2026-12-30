@@ -8,20 +8,21 @@
 
 ## English
 
-A realistic FPV drone simulator that runs in the browser with real Betaflight firmware inside. Two locations, rebuilt from videos and photos of real places in Estonia:
+A realistic FPV drone simulator that runs in the browser with real Betaflight firmware inside. Three locations, rebuilt from videos and photos of real places in Estonia:
 
 - Abandoned radio station, Laitse
 - Abandoned institute, Loksa
+- Al Mare business centre, Tallinn
 
 ### How to play
 
 Open the [game page](https://somnetix-projects.github.io/fpv-underground-club/). You need a computer with Chrome or Edge. The game menus are in Russian, Betaflight Configurator is in English.
 
-Offline: Code → Download ZIP, unpack it and open `index.html`. Keep `laitse.js` next to it.
+Offline: Code → Download ZIP, unpack it and open `index.html`. Keep `laitse.js` and `almare.js` next to it.
 
 **Radio:** connect it by USB, choose "USB Joystick" on the radio and move a stick. Then open «Настройки» (Settings) → «Пульт» (Radio). A gamepad works too.
 
-**Keys:** Esc: pause, R: back to start, G: flip the drone over, C: change view, F8: Betaflight Configurator, F11: full screen.
+**Keys:** Esc: pause, R: back to start, G: flip the drone over, C: change view, F8: Betaflight Configurator, F9: performance diagnostics, F11: full screen.
 
 ### What's inside
 
@@ -40,26 +41,27 @@ The game uses [Betaflight](https://github.com/betaflight/betaflight), [Betafligh
 
 The name, menu picture, photos and photo textures are not covered by the code license. Their rights stay with their authors.
 
-This is a hobby project and is not affiliated with the Betaflight team. The game is not an invitation to visit these buildings: they are unsafe, and entry may be prohibited.
+This is a hobby project and is not affiliated with the Betaflight team. The game is not an invitation to visit the abandoned buildings: they are unsafe, and entry may be prohibited. The Al Mare tower is an unofficial recreation: the project is not affiliated with its owners or tenants.
 
 ---
 
 ## Русский
 
-Реалистичный FPV-симулятор в браузере с настоящим Betaflight внутри. Две локации, построенные по видео и фото реальных мест:
+Реалистичный FPV-симулятор в браузере с настоящим Betaflight внутри. Три локации, построенные по видео и фото реальных мест:
 
 - Заброшенная радиостанция Лайтсе
 - Заброшенный институт Локса
+- Бизнес-центр Al Mare, Таллинн
 
 ### Как играть
 
 Открой [страницу игры](https://somnetix-projects.github.io/fpv-underground-club/). Нужен компьютер, Chrome или Edge.
 
-Без интернета: Code → Download ZIP, распакуй и открой `index.html`. Файл `laitse.js` должен лежать рядом.
+Без интернета: Code → Download ZIP, распакуй и открой `index.html`. Файлы `laitse.js` и `almare.js` должны лежать рядом.
 
 **Пульт:** подключи по USB, выбери на нём «USB Joystick» и пошевели стиком. Затем «Настройки» → «Пульт». Подойдёт и геймпад.
 
-**Клавиши:** Esc — пауза, R — на старт, G — перевернуть дрон, C — вид, F8 — Betaflight Configurator, F11 — на весь экран.
+**Клавиши:** Esc — пауза, R — на старт, G — перевернуть дрон, C — вид, F8 — Betaflight Configurator, F9 — диагностика FPS, F11 — на весь экран.
 
 ### Что внутри
 
@@ -78,4 +80,4 @@ This is a hobby project and is not affiliated with the Betaflight team. The game
 
 Название, картинка меню, фотографии и фототекстуры не входят в лицензию на код. Права на них остаются у их авторов.
 
-Это любительский проект, он не связан с командой Betaflight. Игра не приглашает посещать эти здания: они аварийные, и вход туда может быть запрещён.
+Это любительский проект, он не связан с командой Betaflight. Игра не приглашает посещать заброшенные здания: они аварийные, и вход туда может быть запрещён. Башня Al Mare воссоздана неофициально: проект не связан с её владельцами и арендаторами.
