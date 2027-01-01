@@ -41,7 +41,7 @@ The game uses [Betaflight](https://github.com/betaflight/betaflight), [Betafligh
 
 The name, menu picture, photos and photo textures are not covered by the code license. Their rights stay with their authors.
 
-This is a hobby project and is not affiliated with the Betaflight team. The game is not an invitation to visit the abandoned buildings: they are unsafe, and entry may be prohibited. The Al Mare tower is an unofficial recreation: the project is not affiliated with its owners or tenants.
+This is a hobby project and is not affiliated with the Betaflight team. The game is not an invitation to visit the abandoned buildings: they are unsafe, and entry may be prohibited.
 
 ---
 
@@ -80,4 +80,4 @@ This is a hobby project and is not affiliated with the Betaflight team. The game
 
 Название, картинка меню, фотографии и фототекстуры не входят в лицензию на код. Права на них остаются у их авторов.
 
-Это любительский проект, он не связан с командой Betaflight. Игра не приглашает посещать заброшенные здания: они аварийные, и вход туда может быть запрещён. Башня Al Mare воссоздана неофициально: проект не связан с её владельцами и арендаторами.
+Это любительский проект, он не связан с командой Betaflight. Игра не приглашает посещать заброшенные здания: они аварийные, и вход туда может быть запрещён.
